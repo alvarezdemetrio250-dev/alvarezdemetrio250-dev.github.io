@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - Willow Creek Elementary</title>
+  <style>
+    :root {
+      --brand-red: #c4161c;
+      --brand-red-dark: #9e1116;
+      --page-red: #df262d;
+      --navy: #142b47;
+      --ink: #1e242b;
+      --muted: #3c444d;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Nunito", "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+      color: var(--ink);
+      background-color: var(--page-red);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-header {
+      background-color: var(--white);
+      width: 100%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--brand-red);
+    }
+
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--brand-red);
+      font-size: 1rem;
+      font-weight: 700;
+      transition: opacity 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.72;
+    }
+
+    .btn-pill {
+      display: inline-block;
+      background-color: var(--brand-red);
+      color: var(--white) !important;
+      padding: 11px 28px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      background-color: var(--brand-red-dark);
+      opacity: 1 !important;
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 2px solid var(--brand-red);
+      color: var(--brand-red);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Main Contact Band */
+    .contact-main {
+      flex: 1;
+      background-color: var(--page-red);
+      padding: 58px 24px 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .contact-heading {
+      color: var(--white);
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+
+    .contact-subtitle {
+      color: rgba(255, 255, 255, 0.94);
+      font-size: 1.02rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .contact-cards {
+      width: 100%;
+      max-width: 820px;
+      display: grid;
+      grid-template-columns: 1.48fr 1fr;
+      gap: 44px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      background-color: var(--white);
+      border-radius: 10px;
+      padding: 32px 28px 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .avatar-ring {
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      border: 6px solid #c92027;
+      overflow: hidden;
+      background-color: #3f4852;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-fallback {
+      color: var(--white);
+      font-size: 2.3rem;
+      font-weight: 800;
+      display: none;
+    }
+
+    .principal-name {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .principal-role {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .gmail-badge {
+      width: 56px;
+      height: 44px;
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gmail-badge svg {
+      width: 54px;
+      height: 42px;
+      display: block;
+    }
+
+    .email-link {
+      font-size: clamp(1.18rem, 2.2vw, 1.55rem);
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: none;
+      word-break: break-word;
+      margin-bottom: 12px;
+      transition: color 0.16s ease;
+    }
+
+    .email-link:hover {
+      color: var(--brand-red);
+      text-decoration: underline;
+    }
+
+    .email-note {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .discord-icon {
+      width: 112px;
+      height: 92px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .discord-icon svg {
+      width: 108px;
+      height: 86px;
+      fill: #ff2b1f;
+    }
+
+    .discord-link {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      margin-bottom: 14px;
+      transition: color 0.16s ease;
+    }
+
+    .discord-link:hover {
+      color: var(--brand-red);
+    }
+
+    .discord-copy {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.48;
+      max-width: 245px;
+    }
+
+    /* School Website Footer */
+    .site-footer {
+      background-color: var(--navy);
+      color: var(--white);
+      border-top: 6px solid var(--brand-red);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 52px 28px 40px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.15fr;
+      gap: 36px;
+    }
+
+    .footer-school-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: contain;
+      background-color: var(--white);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .footer-brand {
+      font-size: 1.22rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .footer-motto {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f3b5b7;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .footer-col h3 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #f3b5b7;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.94rem;
+    }
+
+    .footer-list a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-list a:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    .footer-hours {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 16px;
+    }
+
+    .footer-hours strong {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      background-color: #0e2036;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-bottom-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .footer-legal {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-legal a {
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+    }
+
+    .footer-legal a:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 920px) {
+      .footer-inner {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--white);
+        padding: 18px 28px 22px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .contact-cards {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .brand-name {
+        font-size: 1.15rem;
+      }
+
+      .brand-logo {
+        width: 48px;
+        height: 48px;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img
+          src="images/logo.png"
+          alt="Willow Creek Elementary Cardinal Logo"
+          class="brand-logo"
+          onerror="this.style.display='none'"
+        />
+        <span class="brand-name">Willow Creek Elementary</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        Menu
+      </button>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="principal.html">Principal</a></li>
+          <li><a href="our-school.html">Our School</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSekzcLJRaXcWv8nleILTJ--oYzoExz1ZE_VtP4WKnOs-ZEPug/viewform" class="btn-pill">Enroll</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contact-main">
+    <h1 class="contact-heading">Contact Us</h1>
+    <p class="contact-subtitle">Contact us for Questions and Concerns</p>
+
+    <section class="contact-cards" aria-label="Contact options">
+      <div class="contact-card">
+        <div class="avatar-ring">
+          <img
+            src="images/char.jpg"
+            alt="Mr. H. Curry"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <span class="avatar-fallback" aria-hidden="true">HC</span>
+        </div>
+
+        <h2 class="principal-name">Mr. H. Curry</h2>
+        <p class="principal-role">Principal</p>
+
+        <span class="gmail-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 48">
+            <path fill="#4285F4" d="M4 44h10V21L0 10.5V40a4 4 0 0 0 4 4z" />
+            <path fill="#34A853" d="M50 44h10a4 4 0 0 0 4-4V10.5L50 21v23z" />
+            <path fill="#FBBC04" d="M50 6v15l14-10.5V6a6 6 0 0 0-9.6-4.8L50 6z" />
+            <path fill="#EA4335" d="M14 21V6l18 13.5L50 6v15L32 34.5 14 21z" />
+            <path fill="#C5221F" d="M0 6v4.5L14 21V6L9.6 1.2A6 6 0 0 0 0 6z" />
+          </svg>
+        </span>
+
+        <a href="mailto:harrisoncurry883@gmail.com" class="email-link">
+          harrisoncurry883@gmail.com
+        </a>
+        <p class="email-note">Contact us for Questions and Concerns ONLY!</p>
+      </div>
+
+      <div class="contact-card">
+        <span class="discord-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 50">
+            <path d="M53.5 4.2A49 49 0 0 0 41.3.4l-1.5 3.2a45 45 0 0 0-15.6 0L22.7.4A49 49 0 0 0 10.5 4.2C2.8 15.7.7 26.9 1.7 37.9a49.5 49.5 0 0 0 14.9 7.5l3.1-5a31.6 31.6 0 0 1-4.9-2.3l1.2-.9a35.2 35.2 0 0 0 32 0l1.2.9a31.6 31.6 0 0 1-4.9 2.3l3.1 5a49.5 49.5 0 0 0 14.9-7.5c1.2-12.7-2.1-23.8-8.8-33.7zM22.2 31.1c-2.9 0-5.3-2.7-5.3-6s2.3-6 5.3-6 5.3 2.7 5.3 6-2.4 6-5.3 6zm19.6 0c-2.9 0-5.3-2.7-5.3-6s2.3-6 5.3-6 5.3 2.7 5.3 6-2.4 6-5.3 6z" />
+          </svg>
+        </span>
+
+        <a href="discord.html" class="discord-link">Join Our Discord!</a>
+        <p class="discord-copy">
+          Have questions, concerns, or need assistance? Connect directly with our team,
+          stay updated on announcements, and chat with fellow players.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-school-head">
+          <img
+            src="images/logo.png"
+            alt="Willow Creek Elementary Cardinal Logo"
+            class="footer-logo"
+            onerror="this.style.display='none'"
+          />
+          <div>
+            <div class="footer-brand">Willow Creek Elementary</div>
+            <div class="footer-motto">Home of the Cardinals</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Our School</h3>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="principal.html">Principal's Message</a></li>
+          <li><a href="our-school.html">About Our School</a></li>
+          <li><a href="meet-the-team.html">Faculty &amp; Staff</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Families</h3>
+        <ul class="footer-list">
+          <li><a href="calendar.html">School Calendar</a></li>
+          <li><a href="lunch-menus.html">Lunch Menus</a></li>
+          <li><a href="bus-routes.html">Bus Routes</a></li>
+          <li><a href="district-information.html">District Information</a></li>
+          <li><a href="applications.html">Applications &amp; Forms</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>School Hours</h3>
+        <ul class="footer-hours">
+          <li><strong>Mon – Fri:</strong> 7:45 AM – 2:45 PM</li>
+          <li><strong>Office Hours:</strong> 7:15 AM – 3:45 PM</li>
+          <li><strong>Grades Served:</strong> Pre-K – 5th</li>
+        </ul>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSekzcLJRaXcWv8nleILTJ--oYzoExz1ZE_VtP4WKnOs-ZEPug/viewform" class="btn-pill">Enroll Now</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p>&copy; 2026 Willow Creek Elementary School. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="contact.html">Contact Us</a>
+          <a href="district-information.html">Accessibility</a>
+          <a href="district-information.html">Non-Discrimination Notice</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sports Coaches - Willow Creek Elementary</title>
+  <style>
+    :root {
+      --brand-red: #c4161c;
+      --brand-red-dark: #9e1116;
+      --banner-red: #e01b22;
+      --navy: #142b47;
+      --ink: #1e242b;
+      --muted: #3f4852;
+      --light-bg: #f4f5f7;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Nunito", "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+      color: var(--ink);
+      background-color: var(--light-bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .announcement-bar {
+      background-color: var(--brand-red);
+      color: var(--white);
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 8px 16px;
+      text-transform: uppercase;
+    }
+
+    .site-header {
+      background-color: var(--white);
+      width: 100%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--brand-red);
+    }
+
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--brand-red);
+      font-size: 1rem;
+      font-weight: 700;
+      transition: opacity 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.72;
+    }
+
+    .btn-pill {
+      display: inline-block;
+      background-color: var(--brand-red);
+      color: var(--white) !important;
+      padding: 11px 28px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      background-color: var(--brand-red-dark);
+      opacity: 1 !important;
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 2px solid var(--brand-red);
+      color: var(--brand-red);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .page-hero {
+      background-color: var(--banner-red);
+      color: var(--white);
+      text-align: center;
+      padding: 58px 24px 62px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 3.8vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      margin-bottom: 12px;
+    }
+
+    .page-hero p {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .roster-band {
+      flex: 1;
+      padding: 56px 28px 66px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .roster-grid {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .roster-grid.cols-2 {
+      max-width: 760px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px 40px;
+    }
+
+    .staff-card {
+      background-color: var(--white);
+      border-radius: 12px;
+      padding: 26px 22px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+    }
+
+    .staff-card.compact {
+      padding: 22px 24px;
+      min-height: 98px;
+    }
+
+    .staff-card.blank-slot {
+      min-height: 98px;
+      visibility: hidden;
+    }
+
+    .avatar-ring {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      border: 6px solid #c92027;
+      overflow: hidden;
+      background-color: var(--banner-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-ring.badge-ring {
+      border: none;
+      background-color: transparent;
+      width: 146px;
+      height: 146px;
+      border-radius: 12px;
+      margin-bottom: 0;
+    }
+
+    .avatar-ring.badge-ring img {
+      object-fit: contain;
+    }
+
+    .avatar-placeholder {
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px;
+    }
+
+    .staff-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .staff-role {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .staff-desc {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 6px;
+    }
+
+    .next-page-bar {
+      width: 100%;
+      background-color: var(--banner-red);
+      text-align: center;
+      padding: 18px 20px 6px;
+    }
+
+    .next-page-link {
+      color: var(--white);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .next-page-link:hover {
+      opacity: 0.85;
+    }
+
+    /* School Website Footer (matching index-v3.html, contact-v2.html, meet-the-team.html) */
+    .site-footer {
+      background-color: var(--navy);
+      color: var(--white);
+      border-top: 6px solid var(--brand-red);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 52px 28px 40px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.15fr;
+      gap: 36px;
+    }
+
+    .footer-school-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: contain;
+      background-color: var(--white);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .footer-brand {
+      font-size: 1.22rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .footer-motto {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f3b5b7;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .footer-col h3 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #f3b5b7;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.94rem;
+    }
+
+    .footer-list a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-list a:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    .footer-hours {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 16px;
+    }
+
+    .footer-hours strong {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      background-color: #0e2036;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-bottom-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .footer-legal {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-legal a {
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+    }
+
+    .footer-legal a:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 920px) {
+      .footer-inner {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--white);
+        padding: 18px 28px 22px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .roster-grid,
+      .roster-grid.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .staff-card.blank-slot {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .brand-name {
+        font-size: 1.15rem;
+      }
+
+      .brand-logo {
+        width: 48px;
+        height: 48px;
+      }
+
+      .roster-grid,
+      .roster-grid.cols-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement-bar">
+    WINTER BREAK: DECEMBER 23 – JANUARY 1 &bull; FIRST DAY OF 3RD QUARTER IS JANUARY 4, 2027
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img
+          src="images/logo.png"
+          alt="Willow Creek Elementary Cardinal Logo"
+          class="brand-logo"
+          onerror="this.style.display='none'"
+        />
+        <span class="brand-name">Willow Creek Elementary</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        Menu
+      </button>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="principal.html">Principal</a></li>
+          <li><a href="our-school.html">Our School</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSekzcLJRaXcWv8nleILTJ--oYzoExz1ZE_VtP4WKnOs-ZEPug/viewform" class="btn-pill">Enroll</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <h1>Sports Coaches</h1>
+    <p>The people who keep Willow Creek Students Active and Healthy</p>
+  </section>
+
+  <main class="roster-band" style="background-color: #3f9ec4; background-image: linear-gradient(rgba(22, 76, 102, 0.2), rgba(22, 76, 102, 0.25)), url('images/MeetTheTeam/sportsmeetteamimage.webp');">
+    <div class="roster-grid cols-2" aria-label="Sports Coaches">
+      <div class="staff-card compact">
+        <h2 class="staff-name">VACANT</h2>
+        <p class="staff-role">Basketball Coach</p>
+      </div>
+      <div class="staff-card compact">
+        <h2 class="staff-name">Mr. Tristan Goodman</h2>
+        <p class="staff-role">Soccer Coach</p>
+      </div>
+
+      <div class="staff-card compact">
+        <h2 class="staff-name">VACANT</h2>
+        <p class="staff-role">Football Coach</p>
+      </div>
+      <div class="staff-card compact">
+        <h2 class="staff-name">VACANT</h2>
+        <p class="staff-role">Cheer Coach</p>
+      </div>
+
+      <div class="staff-card compact">
+        <h2 class="staff-name">VACANT</h2>
+        <p class="staff-role">Track Coach</p>
+      </div>
+      <div class="staff-card compact blank-slot" aria-hidden="true"></div>
+
+      <div class="staff-card compact">
+        <h2 class="staff-name">VACANT</h2>
+        <p class="staff-role">Cross Country Coach</p>
+      </div>
+      <div class="staff-card compact blank-slot" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-school-head">
+          <img
+            src="images/logo.png"
+            alt="Willow Creek Elementary Cardinal Logo"
+            class="footer-logo"
+            onerror="this.style.display='none'"
+          />
+          <div>
+            <div class="footer-brand">Willow Creek Elementary</div>
+            <div class="footer-motto">Home of the Cardinals</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Our School</h3>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="principal.html">Principal's Message</a></li>
+          <li><a href="our-school.html">About Our School</a></li>
+          <li><a href="meet-the-team.html">Faculty &amp; Staff</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Families</h3>
+        <ul class="footer-list">
+          <li><a href="calendar.html">School Calendar</a></li>
+          <li><a href="lunch-menus.html">Lunch Menus</a></li>
+          <li><a href="bus-routes.html">Bus Routes</a></li>
+          <li><a href="district-information.html">District Information</a></li>
+          <li><a href="applications.html">Applications &amp; Forms</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>School Hours</h3>
+        <ul class="footer-hours">
+          <li><strong>Mon – Fri:</strong> 7:45 AM – 2:45 PM</li>
+          <li><strong>Office Hours:</strong> 7:15 AM – 3:45 PM</li>
+          <li><strong>Grades Served:</strong> Pre-K – 5th</li>
+        </ul>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSekzcLJRaXcWv8nleILTJ--oYzoExz1ZE_VtP4WKnOs-ZEPug/viewform" class="btn-pill">Enroll Now</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p>&copy; 2026 Willow Creek Elementary School. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="contact.html">Contact Us</a>
+          <a href="district-information.html">Accessibility</a>
+          <a href="district-information.html">Non-Discrimination Notice</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+  </script>
+</body>
+</html>
